@@ -18,7 +18,7 @@ import {
 } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
-import { parse, stringify } from "smol-toml";
+import { parse, stringify } from "./vendor/smol-toml/dist/index.js";
 import type {
   SessionHomeHandle,
   SessionHomeManagerLike,

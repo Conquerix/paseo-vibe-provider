@@ -1,5 +1,4 @@
 # Mistral Vibe Native Provider (`paseo-vibe-provider`)
-# paseo-vibe-provider
 
 A Paseo provider plugin that runs the Mistral Vibe CLI through its native app-server protocol. It provides isolated session homes, resumable chats, model and thinking controls, permissions, child sessions, usage reporting, and restart recovery while Paseo retains its UI, plugins, Factory, and Project Memory.
 
@@ -45,7 +44,7 @@ Select `native-vibe` and the desired model in Paseo. Credentials stay in Vibe's 
 
 ## Verification
 
-The v0.1.0 source passes TypeScript checking and all **129 provider tests**. Release verification also covered all nine selectable models across seven Paseo catalog scopes and a disposable Paseo 0.22.1 restart journey with one retry message, one response, no duplicate-turn error, and a clean idle finish.
+The v0.1.0 source passes TypeScript checking and all **131 provider tests**. Release verification also covered a clean Git-style installation without `node_modules`, all nine selectable models across seven Paseo catalog scopes, and a disposable Paseo 0.22.1 restart journey with one retry message, one response, no duplicate-turn error, and a clean idle finish.
 
 ## Known limitations
 
@@ -56,4 +55,4 @@ The v0.1.0 source passes TypeScript checking and all **129 provider tests**. Rel
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT — see [LICENSE](./LICENSE). The vendored `smol-toml` runtime retains its BSD-3-Clause license in [`server/vendor/smol-toml/LICENSE`](./server/vendor/smol-toml/LICENSE).

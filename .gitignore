@@ -1,3 +1,5 @@
 node_modules/
 dist/
+!server/vendor/smol-toml/dist/
+!server/vendor/smol-toml/dist/*
 .DS_Store
