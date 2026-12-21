@@ -1,0 +1,27 @@
+{
+  "name": "paseo-vibe-provider",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "paseo-plugin.json",
+    "index.server.ts",
+    "server/"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "smol-toml": "^1.6.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.21.5",
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

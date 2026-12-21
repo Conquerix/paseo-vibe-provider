@@ -1,0 +1,6 @@
+{
+  "id": "paseo-vibe-provider",
+  "name": "Mistral Vibe Native Provider",
+  "media": [],
+  "requirements": { "paseo": ">=0.21.5" }
+}
