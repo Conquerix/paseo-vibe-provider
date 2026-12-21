@@ -1,6 +1,7 @@
 {
   "name": "paseo-vibe-provider",
   "version": "0.1.0",
+  "description": "Native Mistral Vibe CLI app-server provider for Paseo",
   "private": true,
   "license": "MIT",
   "files": [

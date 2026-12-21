@@ -1,10 +1,10 @@
 # Mistral Vibe Native Provider (`paseo-vibe-provider`)
 
-A Paseo provider plugin that runs the Mistral Vibe CLI through its native app-server protocol. It provides isolated session homes, resumable chats, model and thinking controls, permissions, child sessions, usage reporting, and restart recovery while Paseo retains its UI, plugins, Factory, and Project Memory.
+A Paseo provider plugin that runs the Mistral Vibe CLI through its native app-server protocol. It adds the `native-vibe` provider with isolated session homes, resumable chats, model and thinking controls, permissions, child sessions, usage reporting, and restart recovery.
 
 ## Requirements
 
-- Paseo `>=0.21.5` with daemon plugins enabled; v0.1.0 is verified on Paseo 0.22.1.
+- Paseo `>=0.21.5` with daemon plugins enabled; verified with Paseo 0.22.1.
 - Mistral Vibe CLI 3.2.7, signed in through Vibe's own credential flow.
 - Node.js 22 or newer for development.
 
@@ -18,39 +18,41 @@ paseo plugin reload paseo-vibe-provider
 paseo plugin logs paseo-vibe-provider
 ```
 
-### From a local directory
+### From a local checkout
 
 ```bash
-git clone https://github.com/Conquerix/paseo-vibe-provider.git
-cd paseo-vibe-provider
-npm install
-npm run typecheck
-npm test
-
 paseo plugin install /path/to/paseo-vibe-provider
 paseo plugin reload paseo-vibe-provider
 ```
 
-Select `native-vibe` and the desired model in Paseo. Credentials stay in Vibe's OS keyring or existing Vibe configuration; the plugin does not contain or request credentials for publication.
+Select `native-vibe` and the desired model in Paseo. Credentials remain in Vibe's own credential store; this plugin does not include credentials.
 
-## Included in v0.1.0
+## Features
 
 - Native app-server sessions with isolated per-chat Vibe homes and external CLI import.
 - Explicit agent, approval-policy, model, and thinking restoration on resume.
-- Passive catalog clients that preserve the complete entitled model set without changing real chat telemetry or experiment settings.
+- Entitled model catalogs and per-model thinking controls read through passive clients without changing chat telemetry or experiment settings.
 - Permission and interactive-question round trips, named child-session routing, and archive interruption.
 - Native usage-source reporting and account metrics.
 - Owned-resume restart recovery: abandoned turns are interrupted only for Paseo-owned homes, turn announcements are deduplicated, and automatic retry recovers without starting a conflicting turn.
 
+## Development
+
+```bash
+npm install
+npm run typecheck
+npm test
+```
+
+Plugin installations build directly from the checkout; `npm install` is only needed for development. Paseo provides `@getpaseo/plugin` and `zod` at build time, while the BSD-licensed `smol-toml` runtime is vendored under `server/vendor/smol-toml/` so clean Git installations need no dependency-install step.
+
 ## Verification
 
-The v0.1.0 source passes TypeScript checking and all **131 provider tests**. Release verification also covered a clean Git-style installation without `node_modules`, all nine selectable models across seven Paseo catalog scopes, and a disposable Paseo 0.22.1 restart journey with one retry message, one response, no duplicate-turn error, and a clean idle finish.
+The current source passes TypeScript checking and all **131 provider tests**. Plugin release checks also cover clean installation without `node_modules`, plugin and provider catalog queries, and restart recovery in a disposable Paseo 0.22.1 home with one retry message, one response, no duplicate-turn error, and a clean idle finish.
 
-## Known limitations
+## Verification boundaries
 
-- Full Factory merge/delivery, Max Quality contenders, and allowance exhaustion/PAYG journeys are not yet verified.
-- Paseo core can retain a stale `running` tool projection in an existing timeline after native restart cancellation. Duplicate-turn recovery works, but correcting that kept-timeline projection requires a Paseo core reconciliation contract.
-- Vibe custom subagents cannot directly use Paseo MCP, connector, or plugin tools.
+- Exact allowance-exhaustion and PAYG-activation behavior is not yet verified.
 - Desktop visual rendering of every usage and question surface has not been independently inspected.
 
 ## License
